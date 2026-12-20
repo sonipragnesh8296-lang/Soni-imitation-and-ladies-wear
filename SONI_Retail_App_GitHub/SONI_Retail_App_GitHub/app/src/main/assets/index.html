@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#6d3b2b">
+<title>Soni Imitation and Ladies Wear</title>
+<style>
+:root{--brand:#6d3b2b;--bg:#f7f4f1;--card:#fff;--muted:#766d68;--line:#e9e1dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Gujarati",sans-serif;color:#292321}
+header{background:var(--brand);color:#fff;padding:18px 16px 16px;position:sticky;top:0;z-index:2}
+header h1{font-size:20px;margin:0 0 4px}header p{font-size:12px;margin:0;opacity:.9}
+main{padding:14px;max-width:850px;margin:auto}.welcome{font-weight:700;margin:8px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 8px #3920140b}
+.tile{min-height:88px;text-align:left;color:#292321;font-size:15px;font-weight:700}
+.tile small{display:block;color:var(--muted);font-weight:400;margin-top:6px}
+.tile:active,button:active{opacity:.8}.section{display:none}.section.active{display:block}
+h2{font-size:18px;margin:4px 0 14px}.row{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:10px;padding:11px 13px;background:var(--brand);color:#fff;font-weight:700;font-size:14px}
+button.secondary{background:#eee7e2;color:#3b302b}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin:5px 0 12px;background:#fff;font-size:15px}
+label{font-size:13px;color:var(--muted)}.back{margin-bottom:12px}.note{font-size:12px;color:var(--muted);line-height:1.5}
+.stat{font-size:22px;font-weight:700;margin-top:6px}.list{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:9px;display:flex;justify-content:space-around}
+nav button{background:transparent;color:var(--brand);padding:8px;font-size:12px}
+main{padding-bottom:82px}.tag{display:inline-block;background:#f0e8e3;color:var(--brand);padding:5px 8px;border-radius:20px;font-size:11px}
+</style>
+</head>
+<body>
+<header><h1>સોની ઇમિટેશન અને લેડીઝ વેર</h1><p>સોની ઘનશ્યામભાઈ જી. · મો. 9104099450</p><p>સાગર કચોરી પાસે, દાળમિલ રોડ, સુરેન્દ્રનગર</p></header>
+<main>
+<div id="home" class="section active">
+ <div class="welcome">દુકાન વ્યવસ્થાપન</div>
+ <div class="grid">
+  <button class="tile" onclick="openSection('sales')">🧾 વેચાણ બિલ<small>નવું બિલ બનાવો</small></button>
+  <button class="tile" onclick="openSection('purchase')">🛒 ખરીદી બિલ<small>ખરીદી નોંધો</small></button>
+  <button class="tile" onclick="openSection('stock')">📦 સ્ટોક<small>દુકાન / અંગત / મંજૂરી</small></button>
+  <button class="tile" onclick="openSection('parties')">👥 ગ્રાહક / સપ્લાયર<small>પાર્ટી યાદી</small></button>
+  <button class="tile" onclick="openSection('ledger')">📒 ઉધાર / ખાતાવહી<small>લેવાના અને આપવાના</small></button>
+  <button class="tile" onclick="openSection('reports')">📊 રિપોર્ટ<small>વેચાણ અને બાકી યાદી</small></button>
+ </div>
+ <div class="panel" style="margin-top:12px"><span class="tag">પ્રારંભિક આવૃત્તિ</span><p class="note">આ પ્રોજેક્ટ GitHub પરથી APK બનાવવા માટેનો આધાર છે. Cloud sync માટે Supabase સેટઅપ અને નીચે આપેલી SQL ફાઇલ ચલાવવી જરૂરી છે.</p><div class="row"><button class="secondary" onclick="exportBackup()">બેકઅપ ડાઉનલોડ</button><button class="secondary" onclick="document.getElementById('restore').click()">બેકઅપ પાછું લાવો</button><input id="restore" type="file" accept="application/json" hidden onchange="restoreBackup(event)"></div></div>
+</div>
+
+<div id="sales" class="section">
+ <button class="secondary back" onclick="home()">← પાછા</button><h2>વેચાણ બિલ</h2>
+ <div class="panel"><label>ગ્રાહકનું નામ</label><input id="saleParty" placeholder="ગ્રાહકનું નામ">
+ <label>આઇટમ</label><input id="saleItem" placeholder="આઇટમનું નામ">
+ <div class="row"><div style="flex:1"><label>નંગ</label><input id="saleQty" type="number" min="0" value="1"></div><div style="flex:1"><label>વજન (ગ્રામ)</label><input id="saleWeight" type="number" min="0" step=".01" value="0"></div></div>
+ <label>દર / વેચાણ કિંમત (₹)</label><input id="saleAmount" type="number" min="0">
+ <label>ચુકવણી સ્થિતિ</label><select id="salePay"><option>રોકડ</option><option>ઉધાર</option><option>UPI</option></select>
+ <button onclick="saveSale()">બિલ સાચવો</button></div><div id="saleList" class="panel" style="margin-top:12px"></div>
+</div>
+
+<div id="purchase" class="section">
+ <button class="secondary back" onclick="home()">← પાછા</button><h2>ખરીદી બિલ</h2>
+ <div class="panel"><label>સપ્લાયરનું નામ</label><input id="purchaseParty">
+ <label>આઇટમ</label><input id="purchaseItem">
+ <div class="row"><div style="flex:1"><label>નંગ</label><input id="purchaseQty" type="number" value="1"></div><div style="flex:1"><label>વજન (ગ્રામ)</label><input id="purchaseWeight" type="number" step=".01" value="0"></div></div>
+ <label>કુલ ખરીદી કિંમત (₹)</label><input id="purchaseAmount" type="number">
+ <label>સ્ટોકનો પ્રકાર</label><select id="purchaseType"><option>દુકાનનો સ્ટોક</option><option>અંગત સ્ટોક</option><option>મંજૂરીમાં આવેલો માલ</option><option>ફક્ત જોવા માટે</option></select>
+ <button onclick="savePurchase()">ખરીદી સાચવો</button></div><div id="purchaseList" class="panel" style="margin-top:12px"></div>
+</div>
+
+<div id="stock" class="section">
+ <button class="secondary back" onclick="home()">← પાછા</button><h2>સ્ટોક મેનેજમેન્ટ</h2>
+ <div class="panel"><label>સ્ટોક કેટેગરી</label><select id="stockType"><option>દુકાનનો સ્ટોક</option><option>અંગત સ્ટોક</option><option>અંગત માલ - દુકાનમાં વેચાણ માટે</option><option>મંજૂરીમાં આવેલો માલ</option><option>મંજૂરીમાં આપેલો માલ</option><option>ફક્ત જોવા માટે</option></select>
+ <label>આઇટમ / ડિઝાઇન</label><input id="stockItem" placeholder="આઇટમનું નામ">
+ <div class="row"><div style="flex:1"><label>નંગ</label><input id="stockQty" type="number" value="1"></div><div style="flex:1"><label>વજન (ગ્રામ)</label><input id="stockWeight" type="number" step=".01" value="0"></div></div>
+ <label>નોંધ / કોની પાસેથી અથવા કોને આપ્યો</label><input id="stockNote">
+ <button onclick="addStock()">સ્ટોક નોંધો</button></div><div id="stockList" class="panel" style="margin-top:12px"></div>
+</div>
+
+<div id="parties" class="section">
+ <button class="secondary back" onclick="home()">← પાછા</button><h2>ગ્રાહક / સપ્લાયર</h2>
+ <div class="panel"><label>નામ</label><input id="partyName"><label>મોબાઇલ નંબર</label><input id="partyPhone" type="tel"><label>પ્રકાર</label><select id="partyType"><option>ગ્રાહક</option><option>સપ્લાયર</option><option>બંને</option></select><button onclick="addParty()">પાર્ટી સાચવો</button></div><div id="partyList" class="panel" style="margin-top:12px"></div>
+</div>
+
+<div id="ledger" class="section">
+ <button class="secondary back" onclick="home()">← પાછા</button><h2>ઉધાર / ખાતાવહી</h2>
+ <div class="panel"><label>પાર્ટીનું નામ</label><input id="ledgerParty"><label>લેવાના (+) / આપવાના (-) રૂપિયા</label><input id="ledgerAmount" type="number"><label>વિગત</label><input id="ledgerNote"><button onclick="addLedger()">એન્ટ્રી સાચવો</button></div><div id="ledgerList" class="panel" style="margin-top:12px"></div>
+</div>
+
+<div id="reports" class="section">
+ <button class="secondary back" onclick="home()">← પાછા</button><h2>રિપોર્ટ અને WhatsApp</h2>
+ <div class="panel"><button onclick="shareReport('લેવાના રૂપિયા')">લેવાના રૂપિયાની યાદી શેર કરો</button><button class="secondary" onclick="shareReport('આપવાના રૂપિયા')">આપવાના રૂપિયાની યાદી શેર કરો</button><button class="secondary" onclick="shareReport('બધી બાકી યાદી')">બધી બાકી યાદી શેર કરો</button><p class="note">WhatsApp શેરિંગ માટે ફોનમાં WhatsApp ઇન્સ્ટોલ હોવું જરૂરી છે.</p></div>
+</div>
+</main>
+<nav><button onclick="home()">⌂<br>હોમ</button><button onclick="openSection('sales')">બિલ</button><button onclick="openSection('stock')">સ્ટોક</button><button onclick="openSection('reports')">રિપોર્ટ</button></nav>
+<script>
+const KEY='soni_retail_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"sales":[],"purchases":[],"stock":[],"parties":[],"ledger":[]}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));}
+function openSection(id){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');render();}
+function home(){openSection('home')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addRow(arr,obj){obj.date=new Date().toLocaleString('gu-IN');obj.id=Date.now()+'-'+Math.random().toString(16).slice(2);arr.unshift(obj);persist();render();}
+function saveSale(){let party=saleParty.value.trim(),item=saleItem.value.trim(),amount=+saleAmount.value;if(!item||amount<=0){alert('આઇટમ અને યોગ્ય કિંમત લખો');return;}addRow(db.sales,{party,item,qty:+saleQty.value,weight:+saleWeight.value,amount,pay:salePay.value});alert('વેચાણ બિલ સાચવ્યું');}
+function savePurchase(){let item=purchaseItem.value.trim(),amount=+purchaseAmount.value;if(!item||amount<=0){alert('આઇટમ અને યોગ્ય કિંમત લખો');return;}addRow(db.purchases,{party:purchaseParty.value,item,qty:+purchaseQty.value,weight:+purchaseWeight.value,amount,type:purchaseType.value});alert('ખરીદી સાચવી');}
+function addStock(){let item=stockItem.value.trim();if(!item){alert('આઇટમનું નામ લખો');return;}addRow(db.stock,{type:stockType.value,item,qty:+stockQty.value,weight:+stockWeight.value,note:stockNote.value});alert('સ્ટોક નોંધ્યો');}
+function addParty(){let name=partyName.value.trim();if(!name){alert('નામ લખો');return;}addRow(db.parties,{name,phone:partyPhone.value,type:partyType.value});}
+function addLedger(){let party=ledgerParty.value.trim(),amount=+ledgerAmount.value;if(!party||!amount){alert('નામ અને રકમ લખો');return;}addRow(db.ledger,{party,amount,note:ledgerNote.value});}
+function block(arr,fn){return arr.length?arr.map(fn).join(''):'હજુ કોઈ નોંધ નથી.'}
+function render(){
+ saleList.innerHTML='<b>તાજેતરના વેચાણ</b>'+block(db.sales,x=>`<div class="list">${esc(x.party)} · ${esc(x.item)} · ₹${x.amount} <small>${esc(x.date)}</small></div>`);
+ purchaseList.innerHTML='<b>તાજેતરની ખરીદી</b>'+block(db.purchases,x=>`<div class="list">${esc(x.party)} · ${esc(x.item)} · ₹${x.amount} · ${esc(x.type)}</div>`);
+ stockList.innerHTML='<b>સ્ટોક નોંધો</b>'+block(db.stock,x=>`<div class="list">${esc(x.type)} · ${esc(x.item)} · ${x.qty} નંગ · ${x.weight} ગ્રામ <small>${esc(x.note)}</small></div>`);
+ partyList.innerHTML='<b>પાર્ટીઓ</b>'+block(db.parties,x=>`<div class="list">${esc(x.name)} · ${esc(x.phone)} · ${esc(x.type)}</div>`);
+ ledgerList.innerHTML='<b>ખાતાવહી</b>'+block(db.ledger,x=>`<div class="list">${esc(x.party)} · ₹${x.amount} · ${esc(x.note)}</div>`);
+}
+function exportBackup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='soni-backup.json';a.click();URL.revokeObjectURL(u);}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);persist();render();alert('બેકઅપ પાછું લાવવામાં આવ્યું');}catch(_){alert('ખોટી બેકઅપ ફાઇલ');}};r.readAsText(f);}
+function shareReport(kind){let lines=['સોની ઇમિટેશન અને લેડીઝ વેર',kind];let arr=db.ledger;
+ if(kind==='લેવાના રૂપિયા')arr=arr.filter(x=>x.amount>0);else if(kind==='આપવાના રૂપિયા')arr=arr.filter(x=>x.amount<0);
+ let totals={};arr.forEach(x=>totals[x.party]=(totals[x.party]||0)+x.amount);
+ Object.keys(totals).forEach(n=>lines.push(n+': ₹'+Math.abs(totals[n])));
+ lines.push('કુલ: ₹'+Object.values(totals).reduce((a,b)=>a+Math.abs(b),0));
+ let text=lines.join('\\n');if(navigator.share)navigator.share({text}).catch(()=>{});else{navigator.clipboard?.writeText(text);alert('રિપોર્ટ કોપી કરવાનો પ્રયાસ કર્યો.');}
+}
+render();
+</script>
+</body></html>
